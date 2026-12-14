@@ -1,9 +1,9 @@
 const spec: [string, string][] = [
-    ["Role", "Junior software engineer"],
-    ["Focus", "Backend · Cloud · Linux"],
-    ["Degree", "BSc Informatics Engineering, 2026"],
+    ["Degree", "BSc Informatics Eng., IPCB, 2026"],
     ["Based in", "Portugal"],
     ["Work", "Hybrid in Lisbon, or remote"],
+    ["Languages", "Portuguese, English (C1)"],
+    ["Start", "Available now"],
 ];
 
 export function Hero() {
@@ -37,7 +37,7 @@ export function Hero() {
                         Spec sheet
                     </div>
                     {spec.map(([k, v]) => (
-                        <div key={k} className="grid grid-cols-[88px_1fr] border-b border-rule px-4 py-2.5 last:border-b-0">
+                        <div key={k} className="grid grid-cols-[100px_1fr] border-b border-rule px-4 py-2.5 last:border-b-0">
                             <dt className="text-ink-3">{k}</dt>
                             <dd className="text-ink">{v}</dd>
                         </div>

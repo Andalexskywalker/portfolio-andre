@@ -36,7 +36,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     </h3>
                     <p className="mt-3 max-w-2xl leading-relaxed text-ink-2">{project.description}</p>
                     <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-ink-3">
-                        {project.tags.map((tag) => (
+                        {project.tags.slice(0, 4).map((tag) => (
                             <li key={tag}>#{tag.toLowerCase().replace(/\s+/g, "-")}</li>
                         ))}
                     </ul>
