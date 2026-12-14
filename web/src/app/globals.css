@@ -1,63 +1,79 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-@layer base {
-  :root {
-    /* Deep Slate / Near Black Backgrounds */
-    --background: 222 47% 11%;
-    /* #0f172a */
-    --foreground: 210 40% 98%;
-    /* #f8fafc */
+/*
+  Look: an engineer's logbook / datasheet.
+  Warm paper, black ink, one signal-orange accent, ruled lines, numbered sections.
+  No gradients, no glow, no glass.
+*/
+@theme inline {
+  --color-paper: #f2eee5;
+  --color-paper-2: #e9e4d8;
+  --color-ink: #17171a;
+  --color-ink-2: #4a4944;
+  --color-ink-3: #6f6d66;
+  --color-rule: #cfc8b8;
+  --color-signal: #d9480f;
 
-    --card: 222 47% 11%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222 47% 11%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 217 91% 60%;
-    /* #3b82f6 Electric Blue */
-    --primary-foreground: 222 47% 11%;
-
-    --secondary: 217 19% 27%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217 19% 27%;
-    --muted-foreground: 215 20% 65%;
-
-    --accent: 217 19% 27%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217 19% 27%;
-    --input: 217 19% 27%;
-    --ring: 217 91% 60%;
-
-    --radius: 0.5rem;
-  }
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-plex-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 @layer base {
-  * {
-    border-color: hsl(var(--border));
+  html {
+    background-color: var(--color-paper);
   }
 
   body {
-    background-color: hsl(var(--background));
-    color: hsl(var(--foreground));
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* faint grid, like engineering paper */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgb(23 23 26 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(23 23 26 / 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-paper);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
   }
 }
 
-@layer utilities {
-  .bg-stars {
-    background-color: #020617;
-    background-image:
-      radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 3px),
-      radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 2px),
-      radial-gradient(white, rgba(255, 255, 255, .1) 2px, transparent 3px);
-    background-size: 550px 550px, 350px 350px, 250px 250px;
-    background-position: 0 0, 40px 60px, 130px 270px;
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-3);
+  }
+
+  .ink-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--color-rule);
+    transition: text-decoration-color 150ms, color 150ms;
+  }
+
+  .ink-link:hover {
+    color: var(--color-signal);
+    text-decoration-color: var(--color-signal);
   }
 }

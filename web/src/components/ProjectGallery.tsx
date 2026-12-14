@@ -10,40 +10,40 @@ interface ProjectGalleryProps {
 }
 
 export function ProjectGallery({ images, title }: ProjectGalleryProps) {
-    const [activeImage, setActiveImage] = useState(images[0]);
+    const [active, setActive] = useState(0);
 
     return (
-        <div className="space-y-4">
-            <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900/50 shadow-2xl">
+        <figure className="space-y-3">
+            <div className="relative aspect-video w-full overflow-hidden border border-ink bg-ink">
                 <Image
-                    src={activeImage}
-                    alt={`Screenshot of ${title}`}
+                    src={images[active]}
+                    alt={`Screenshot ${active + 1} of ${title}`}
                     fill
-                    className={`object-contain ${activeImage.endsWith('.svg') ? "p-32" : ""}`}
+                    className="object-contain"
                     priority
                     unoptimized
                 />
             </div>
-            <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-                {images.map((image, index) => (
-                    <button
-                        key={index}
-                        onClick={() => setActiveImage(image)}
-                        className={cn(
-                            "relative aspect-video w-32 shrink-0 overflow-hidden rounded-lg border border-white/10 transition-all hover:opacity-100",
-                            activeImage === image ? "ring-2 ring-primary opacity-100" : "opacity-60"
-                        )}
-                    >
-                        <Image
-                            src={image}
-                            alt={`Thumbnail ${index + 1}`}
-                            fill
-                            className="object-cover"
-                            unoptimized
-                        />
-                    </button>
-                ))}
-            </div>
-        </div>
+            {images.length > 1 && (
+                <div className="flex gap-3 overflow-x-auto pb-1">
+                    {images.map((image, index) => (
+                        <button
+                            key={image}
+                            onClick={() => setActive(index)}
+                            aria-label={`Show screenshot ${index + 1}`}
+                            className={cn(
+                                "relative aspect-video w-28 shrink-0 overflow-hidden border bg-ink transition",
+                                active === index ? "border-signal outline outline-2 outline-signal" : "border-ink opacity-60 hover:opacity-100"
+                            )}
+                        >
+                            <Image src={image} alt="" fill className="object-cover" unoptimized />
+                        </button>
+                    ))}
+                </div>
+            )}
+            <figcaption className="font-mono text-xs text-ink-3">
+                fig. {active + 1}/{images.length}
+            </figcaption>
+        </figure>
     );
 }

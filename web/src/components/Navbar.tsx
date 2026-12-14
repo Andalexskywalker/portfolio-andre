@@ -1,88 +1,71 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 
 const navItems = [
-    { name: "Home", href: "/" },
-    { name: "Work", href: "/#work" },
-    { name: "About", href: "/#about" },
+    { n: "01", name: "Work", href: "/#work" },
+    { n: "02", name: "About", href: "/#about" },
+    { n: "03", name: "Contact", href: "/#contact" },
 ];
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-900/50 backdrop-blur-md">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="flex h-16 items-center justify-between">
-                    <Link href="/" className="text-xl font-bold tracking-tighter text-white">
-                        André<span className="text-primary">.dev</span>
-                    </Link>
+        <nav className="sticky top-0 z-50 border-b border-ink bg-paper">
+            <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5 md:px-8">
+                <Link href="/" className="font-mono text-sm font-medium tracking-tight text-ink">
+                    andré ramos<span className="text-signal">_</span>
+                </Link>
 
-                    {/* Desktop Nav */}
-                    <div className="hidden md:flex items-center gap-6">
-                        {navItems.map((item) => (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
-                            >
-                                {item.name}
-                            </Link>
-                        ))}
-                        <div className="flex items-center gap-4 border-l border-white/10 pl-6">
-                            <Link href="https://github.com/Andalexskywalker" target="_blank">
-                                <Github className="h-5 w-5 text-slate-400 hover:text-white transition-colors" />
-                            </Link>
-                            <Link href="https://www.linkedin.com/in/andr%C3%A9-ramos-a7b3412a2/" target="_blank">
-                                <Linkedin className="h-5 w-5 text-slate-400 hover:text-white transition-colors" />
-                            </Link>
-                            <Button size="sm" variant="premium" asChild>
-                                <a href="mailto:andalex.ramos04@gmail.com">Contact Me</a>
-                            </Button>
-                        </div>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden text-slate-300 hover:text-white"
-                        onClick={() => setIsOpen(!isOpen)}
+                <div className="hidden items-center gap-8 md:flex">
+                    {navItems.map((item) => (
+                        <Link
+                            key={item.name}
+                            href={item.href}
+                            className="group font-mono text-sm text-ink-2 transition-colors hover:text-ink"
+                        >
+                            <span className="mr-1.5 text-ink-3 group-hover:text-signal">{item.n}</span>
+                            {item.name}
+                        </Link>
+                    ))}
+                    <a
+                        href="/Andre_Ramos_CV.pdf"
+                        target="_blank"
+                        className="border border-ink px-3 py-1.5 font-mono text-sm text-ink transition-colors hover:bg-ink hover:text-paper"
                     >
-                        {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                    </button>
+                        CV ↓
+                    </a>
                 </div>
+
+                <button
+                    className="font-mono text-sm text-ink md:hidden"
+                    onClick={() => setIsOpen(!isOpen)}
+                    aria-expanded={isOpen}
+                    aria-label="Menu"
+                >
+                    {isOpen ? "[close]" : "[menu]"}
+                </button>
             </div>
 
-            {/* Mobile Nav */}
             {isOpen && (
-                <div className="md:hidden border-t border-white/10 bg-slate-900/95 backdrop-blur-xl">
-                    <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
+                <div className="border-t border-rule bg-paper md:hidden">
+                    <div className="mx-auto flex max-w-6xl flex-col px-5 py-2">
                         {navItems.map((item) => (
                             <Link
                                 key={item.name}
                                 href={item.href}
-                                className="text-base font-medium text-slate-300 hover:text-white"
+                                className="border-b border-rule py-3 font-mono text-sm text-ink"
                                 onClick={() => setIsOpen(false)}
                             >
+                                <span className="mr-2 text-ink-3">{item.n}</span>
                                 {item.name}
                             </Link>
                         ))}
-                        <div className="flex flex-col gap-4 pt-4 border-t border-white/10">
-                            <div className="flex gap-4">
-                                <Link href="https://github.com/Andalexskywalker" target="_blank">
-                                    <Github className="h-5 w-5 text-slate-400 hover:text-white" />
-                                </Link>
-                                <Link href="https://www.linkedin.com/in/andr%C3%A9-ramos-a7b3412a2/" target="_blank">
-                                    <Linkedin className="h-5 w-5 text-slate-400 hover:text-white" />
-                                </Link>
-                            </div>
-                            <Button size="sm" variant="premium" className="w-full" asChild>
-                                <a href="mailto:andalex.ramos04@gmail.com">Contact Me</a>
-                            </Button>
-                        </div>
+                        <a href="/Andre_Ramos_CV.pdf" target="_blank" className="py-3 font-mono text-sm text-ink">
+                            <span className="mr-2 text-ink-3">↓</span>CV (PDF)
+                        </a>
                     </div>
                 </div>
             )}

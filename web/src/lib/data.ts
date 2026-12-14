@@ -101,8 +101,8 @@ With a continuous ping running, I took the tunnel down for 20 seconds and brough
     {
         slug: "plantsnap",
         title: "PlantSnap - AI Plant Care",
-        description: "A cloud web application on Azure that identifies plants with Computer Vision AI, keeps a personal garden in Cosmos DB, and sends watering reminders by email from an Azure Function. Infrastructure defined in Terraform.",
-        tags: ["FastAPI", "Python", "Azure Cosmos DB", "Azure Functions", "Docker", "Terraform"],
+        description: "A cloud web application on Azure that identifies plants with Computer Vision AI, keeps a personal garden in Cosmos DB, and sends watering reminders by email from an Azure Function. Deployed with an Azure CLI script; later described in Terraform with AI assistance (not deployed).",
+        tags: ["FastAPI", "Python", "Azure Cosmos DB", "Azure Functions", "Docker", "Terraform (learning)"],
         thumbnail: "/projects/plantsnap/cover.png",
         githubUrl: "https://github.com/Andalexskywalker/plantsnap",
         featured: true,
@@ -156,13 +156,64 @@ Users can turn the email reminders on or off in their profile.
 
 ---
 
-## Infrastructure as code
+## Infrastructure
 
-The Azure infrastructure is declared in **Terraform**. After the course I extended the repository **with AI assistance**: parameterized queries, private image storage, Terraform with remote state, Key Vault with managed identities, GitHub Actions workflows, Kubernetes manifests and Prometheus/Grafana monitoring. The automated checks pass, but these additions were never deployed to Azure.
+I created the Azure resources with an **Azure CLI script**. After the course I described the same infrastructure in **Terraform with AI assistance**, and extended the repository, also with AI assistance: parameterized queries, private image storage, Terraform with remote state, Key Vault with managed identities, GitHub Actions workflows, Kubernetes manifests and Prometheus/Grafana monitoring. The automated checks pass, but these additions were never deployed to Azure. I am still learning Terraform.
 
 ## Status: no live demo
 
 The app ran on my university's Azure subscription, which no longer exists, so there is no live deployment. The GIFs above were recorded while it was running.
+    `,
+    },
+    {
+        slug: "homelab",
+        title: "Home Server / Homelab",
+        description: "A personal Linux server on an old laptop (Linux Mint, CasaOS) running Docker containers managed with Portainer, including PostgreSQL. CasaOS and Portainer are reachable remotely through a Cloudflare Tunnel on my own domain, behind an email one-time code. SSH only on my home network.",
+        tags: ["Linux Mint", "Docker", "Portainer", "CasaOS", "Cloudflare Tunnel", "PostgreSQL"],
+        thumbnail: "/projects/homelab/containers.png",
+        githubUrl: "https://github.com/Andalexskywalker/homelab",
+        featured: true,
+        new: true,
+        images: [
+            "/projects/homelab/containers.png",
+            "/projects/homelab/portainer.png",
+            "/projects/homelab/casaos.png",
+            "/projects/homelab/cloudflare-access.png"
+        ],
+        content: `
+I turned an old laptop into a small personal server. I use it to learn how to run and reach services on Linux, outside a cloud provider.
+
+I set it up **following a step-by-step tutorial written by an AI assistant**.
+
+---
+
+## Setup
+
+- **OS:** Linux Mint (Cinnamon), installed over Windows.
+- **Management:** day to day over **SSH**, only from my home network. CasaOS and **Portainer** for a web view of the containers.
+- **Remote access:** a **Cloudflare Tunnel** on my own domain, so no ports are opened on the router. **Cloudflare Access** puts an email one-time code in front of the CasaOS and Portainer pages, with a policy that only lets my own address in.
+
+![Cloudflare Access asking for an email code before the page opens](/projects/homelab/cloudflare-access.png)
+
+## What runs on it
+
+Portainer, the Cloudflare Tunnel connector, a **PostgreSQL** database and the frontend and backend containers of PraiaFinder (an AI-built app).
+
+![The containers in Portainer](/projects/homelab/portainer.png)
+
+## Problems I ran into
+
+- **Installing Linux:** replacing Windows did not work at first. As far as I remember, the problem was with the installation image.
+- **The laptop suspending:** it kept suspending, which took the server offline. I changed its configuration so it stays on with the lid closed, as part of the script that starts CasaOS automatically.
+
+## Limitations
+
+- The laptop is **not always on**, to save electricity, so I do not host my portfolio there.
+- **No backups, firewall hardening or SSH key authentication yet.**
+
+## Next steps
+
+SSH key authentication, a ufw firewall, and backups of the database.
     `,
     },
     {
@@ -303,6 +354,10 @@ Instead of showing raw meteorological data (wind in knots, swell period, and so 
 *   The pipeline retries failed requests and caches results to avoid calling the external APIs too often.
 
 ![Dashboard Interaction](/projects/praia-finder/dashboard.gif)
+
+## Status: no live demo linked
+
+The hosted version still loads, but it shows forecasts from January 2026: the scores are precomputed and have not been refreshed since. Until they are, I do not link it here.
     `,
     },
     {

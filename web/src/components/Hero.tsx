@@ -1,67 +1,69 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, FileText, ArrowRight } from "lucide-react";
-import Link from "next/link";
+const spec: [string, string][] = [
+    ["Role", "Junior software engineer"],
+    ["Focus", "Backend · Cloud · Linux"],
+    ["Degree", "BSc Informatics Engineering, 2026"],
+    ["Based in", "Portugal"],
+    ["Work", "Hybrid in Lisbon, or remote"],
+];
 
 export function Hero() {
     return (
-        <section className="relative flex min-h-[90vh] flex-col items-center justify-center overflow-hidden px-4 py-24 text-center md:px-6">
-            {/* Background Gradient Blob */}
-            <div className="absolute top-1/2 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/20 blur-[100px]" />
+        <section className="mx-auto max-w-6xl px-5 pb-16 pt-16 md:px-8 md:pb-24 md:pt-24">
+            <div className="flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-signal" />
+                </span>
+                <span className="label">Open to work</span>
+            </div>
 
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="space-y-4"
-            >
-                <div className="inline-block rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-sm font-medium text-primary backdrop-blur-sm">
-                    Available for new opportunities
+            <div className="mt-6 grid gap-12 lg:grid-cols-[1fr_320px] lg:items-end">
+                <div>
+                    <h1 className="font-serif text-[clamp(4rem,13vw,10rem)] leading-[0.85] tracking-[-0.02em] text-ink">
+                        André
+                        <br />
+                        Ramos<span className="text-signal">.</span>
+                    </h1>
+                    <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-2 md:text-xl">
+                        Junior software engineer. I build backend and cloud projects in Python and Java, run a
+                        small Linux server at home, and write down{" "}
+                        <em className="font-serif text-[1.15em] text-ink">how</em> I fixed what broke. I&apos;m
+                        learning DevOps.
+                    </p>
                 </div>
-                <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-                    Hi, I&apos;m <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-600">André</span>
-                </h1>
-                <p className="mx-auto max-w-[700px] text-lg text-slate-400 md:text-xl">
-                    Junior software engineer with a BSc in Informatics Engineering.
-                    I build backend and cloud projects in Python and Java, work with Linux and networking, and I am learning DevOps.
-                </p>
-            </motion.div>
 
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-8 flex flex-wrap justify-center gap-4"
-            >
-                <Button size="lg" className="gap-2" asChild>
-                    <Link href="#work">
-                        View My Work <ArrowRight className="h-4 w-4" />
-                    </Link>
-                </Button>
-                <Button variant="outline" size="lg" className="gap-2" asChild>
-                    <Link href="/Andre_Ramos_CV.pdf" target="_blank">
-                        <FileText className="h-4 w-4" /> Download CV
-                    </Link>
-                </Button>
-            </motion.div>
+                <dl className="border border-ink bg-paper font-mono text-sm">
+                    <div className="border-b border-ink bg-ink px-4 py-2 text-xs uppercase tracking-[0.08em] text-paper">
+                        Spec sheet
+                    </div>
+                    {spec.map(([k, v]) => (
+                        <div key={k} className="grid grid-cols-[88px_1fr] border-b border-rule px-4 py-2.5 last:border-b-0">
+                            <dt className="text-ink-3">{k}</dt>
+                            <dd className="text-ink">{v}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
 
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="mt-12 flex gap-6"
-            >
-                <Link href="https://github.com/Andalexskywalker" target="_blank" className="text-slate-400 hover:text-white transition-colors">
-                    <Github className="h-6 w-6" />
-                    <span className="sr-only">GitHub</span>
-                </Link>
-                <Link href="https://www.linkedin.com/in/andr%C3%A9-ramos-a7b3412a2/" target="_blank" className="text-slate-400 hover:text-white transition-colors">
-                    <Linkedin className="h-6 w-6" />
-                    <span className="sr-only">LinkedIn</span>
-                </Link>
-            </motion.div>
+            <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink pt-6 font-mono text-sm">
+                <a href="#work" className="bg-signal px-4 py-2.5 text-paper transition-colors hover:bg-ink">
+                    See the work →
+                </a>
+                <a href="/Andre_Ramos_CV.pdf" target="_blank" className="ink-link text-ink">
+                    Download CV ↓
+                </a>
+                <a href="https://github.com/Andalexskywalker" target="_blank" rel="noreferrer" className="ink-link text-ink">
+                    GitHub ↗
+                </a>
+                <a
+                    href="https://www.linkedin.com/in/andr%C3%A9-ramos-a7b3412a2/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ink-link text-ink"
+                >
+                    LinkedIn ↗
+                </a>
+            </div>
         </section>
     );
 }
